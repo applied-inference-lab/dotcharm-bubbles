@@ -331,7 +331,7 @@ sealed class TextInputDemo : IModel
         return DemoFrame.Wrap(
             "TextInput",
             body,
-            "Type text • Tab: accept suggestion • Enter: submit • Esc: back to gallery");
+            "Type 'Dot' • ↑/↓: cycle • Tab: accept • Enter: submit • Esc: back to gallery");
     }
 }
 

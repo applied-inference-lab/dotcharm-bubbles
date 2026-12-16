@@ -303,14 +303,22 @@ public sealed class TextInputModel
                     ValidateCurrent();
                 }
                 else if (KeyMatcher.Matches(kp, KeyMap.DeleteWordForward)) DeleteWordForward();
-                else if (KeyMatcher.Matches(kp, KeyMap.NextSuggestion)) NextSuggestion();
-                else if (KeyMatcher.Matches(kp, KeyMap.PrevSuggestion)) PrevSuggestion();
+                else if (KeyMatcher.Matches(kp, KeyMap.NextSuggestion))
+                {
+                    NextSuggestion();
+                    break;
+                }
+                else if (KeyMatcher.Matches(kp, KeyMap.PrevSuggestion))
+                {
+                    PrevSuggestion();
+                    break;
+                }
                 else if (KeyMatcher.Matches(kp, KeyMap.AcceptSuggestion))
                 {
                     if (CanAcceptSuggestion())
                     {
                         var suggestion = _matchedSuggestions[_currentSuggestionIndex];
-                        _value.AddRange(suggestion.Skip(_value.Count));
+                        _value = [.. suggestion];
                         CursorEnd();
                         ValidateCurrent();
                     }

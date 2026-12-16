@@ -209,9 +209,13 @@ public sealed class ComponentTests
 
         ti.Update(new KeyPressMsg("p", 'p'));
         Assert.Null(ti.Error);
+        Assert.Equal("apple", ti.CurrentSuggestion);
+
+        ti.Update(new KeyPressMsg("", KeyCode.Down));
+        Assert.Equal("apricot", ti.CurrentSuggestion);
 
         ti.Update(new KeyPressMsg("", KeyCode.Tab));
-        Assert.Equal("apple", ti.Value);
+        Assert.Equal("apricot", ti.Value);
     }
 
     [Fact]

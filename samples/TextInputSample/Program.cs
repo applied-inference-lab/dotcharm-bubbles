@@ -38,5 +38,5 @@ file sealed class TextInputSampleModel : IModel
 
     public View View() => _submitted is not null
         ? Tea.NewView($"Selected: {_submitted}\n")
-        : Tea.NewView($"\n  {_input.View()}\n\n  Tab to accept suggestion, Enter to submit, Esc to quit.\n");
+        : Tea.NewView($"\n  {_input.View()}\n\n  Type 'Dot' for suggestions • ↑/↓: cycle • Tab: accept • Enter: submit • Esc: quit.\n");
 }

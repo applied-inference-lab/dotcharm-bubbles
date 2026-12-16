@@ -213,7 +213,8 @@ public sealed class FilePickerModel
                         _selected = _selectedStack.Count > 0 ? _selectedStack.Pop() : 0;
                         _min = _minStack.Count > 0 ? _minStack.Pop() : 0;
                         _max = _maxStack.Count > 0 ? _maxStack.Pop() : Math.Max(0, Height - 1);
-                        return (this, ReadDir(CurrentDirectory, ShowHidden));
+                        LoadDirectorySync(CurrentDirectory, ShowHidden);
+                        return (this, null);
                     }
                 }
                 else if (KeyMatcher.Matches(kp, KeyMap.Open))
@@ -233,7 +234,8 @@ public sealed class FilePickerModel
                         _selected = 0;
                         _min = 0;
                         _max = Math.Max(0, Height - 1);
-                        return (this, ReadDir(CurrentDirectory, ShowHidden));
+                        LoadDirectorySync(CurrentDirectory, ShowHidden);
+                        return (this, null);
                     }
 
                     if (FileAllowed && CanSelect(entry.Name))
@@ -298,6 +300,24 @@ public sealed class FilePickerModel
         }
 
         return sb.ToString().TrimEnd('\r', '\n');
+    }
+
+    private void LoadDirectorySync(string path, bool showHidden)
+    {
+        try
+        {
+            var dir = new DirectoryInfo(path);
+            _files = dir.EnumerateFileSystemInfos()
+                .Where(e => showHidden || !IsHidden(e))
+                .OrderByDescending(static e => e is DirectoryInfo)
+                .ThenBy(static e => e.Name, StringComparer.OrdinalIgnoreCase)
+                .ToList();
+            _max = Math.Max(_max, Height - 1);
+        }
+        catch
+        {
+            _files = [];
+        }
     }
 
     private Cmd ReadDir(string path, bool showHidden)

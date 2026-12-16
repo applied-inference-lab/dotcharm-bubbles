@@ -49,25 +49,70 @@ IReadOnlyList<DemoEntry> demos =
     new("cursor", "Cursor", "Virtual cursor modes (1/2/3)", static () => new CursorDemo()),
 ];
 
-while (true)
-{
-    var launcher = new GalleryLauncherModel(demos);
-    var result = (GalleryLauncherModel)Tea.NewProgram(launcher).Run();
-    if (result.Selected is null)
-    {
-        break;
-    }
-
-    Tea.NewProgram(result.Selected.Create()).Run();
-}
+Tea.NewProgram(new GalleryRootModel(demos)).Run();
 
 sealed record DemoEntry(string Slug, string Name, string Description, Func<IModel> Create);
+
+sealed class GalleryRootModel(IReadOnlyList<DemoEntry> demos) : IModel
+{
+    private GalleryLauncherModel _launcher = new(demos);
+    private IModel? _activeDemo;
+
+    public Cmd? Init() => _launcher.Init();
+
+    public (IModel Model, Cmd? Command) Update(IMsg msg)
+    {
+        if (_activeDemo is null)
+        {
+            var (nextLauncher, cmd) = _launcher.Update(msg);
+            _launcher = (GalleryLauncherModel)nextLauncher;
+            if (_launcher.Selected is not null)
+            {
+                _activeDemo = _launcher.Selected.Create();
+                _launcher.ClearSelection();
+                return (this, Tea.Batch(Tea.ClearScreen, _activeDemo.Init()));
+            }
+            if (_launcher.ShouldQuit)
+            {
+                return (this, Tea.Quit);
+            }
+            return (this, cmd);
+        }
+
+        if (msg is KeyPressMsg kp && kp.Matches("ctrl+c"))
+        {
+            _activeDemo = null;
+            return (this, Tea.ClearScreen);
+        }
+
+        var (nextDemo, demoCmd) = _activeDemo.Update(msg);
+        if (ReferenceEquals(demoCmd, (Cmd)Tea.Quit) || IsQuitCmd(demoCmd))
+        {
+            _activeDemo = null;
+            return (this, Tea.ClearScreen);
+        }
+
+        _activeDemo = nextDemo;
+        return (this, demoCmd);
+    }
+
+    public View View() => _activeDemo is not null ? _activeDemo.View() : _launcher.View();
+
+    private static bool IsQuitCmd(Cmd? cmd)
+    {
+        if (cmd is null) return false;
+        return cmd.Method == ((Cmd)Tea.Quit).Method;
+    }
+}
 
 sealed class GalleryLauncherModel(IReadOnlyList<DemoEntry> demos) : IModel
 {
     private int _cursor;
 
     public DemoEntry? Selected { get; private set; }
+    public bool ShouldQuit { get; private set; }
+
+    public void ClearSelection() => Selected = null;
 
     private static readonly Style TitleStyle = new Style()
         .Bold(true)
@@ -114,13 +159,14 @@ sealed class GalleryLauncherModel(IReadOnlyList<DemoEntry> demos) : IModel
     private (IModel, Cmd?) SelectCurrent()
     {
         Selected = demos[_cursor];
-        return (this, Tea.Quit);
+        return (this, null);
     }
 
     private (IModel, Cmd?) QuitLauncher()
     {
         Selected = null;
-        return (this, Tea.Quit);
+        ShouldQuit = true;
+        return (this, null);
     }
 
     public View View()

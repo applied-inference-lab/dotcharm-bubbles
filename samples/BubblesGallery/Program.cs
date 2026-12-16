@@ -70,7 +70,7 @@ sealed class GalleryRootModel(IReadOnlyList<DemoEntry> demos) : IModel
             {
                 _activeDemo = _launcher.Selected.Create();
                 _launcher.ClearSelection();
-                return (this, Tea.Batch(Tea.ClearScreen, _activeDemo.Init()));
+                return (this, _activeDemo.Init());
             }
             if (_launcher.ShouldQuit)
             {
@@ -82,14 +82,14 @@ sealed class GalleryRootModel(IReadOnlyList<DemoEntry> demos) : IModel
         if (msg is KeyPressMsg kp && kp.Matches("ctrl+c"))
         {
             _activeDemo = null;
-            return (this, Tea.ClearScreen);
+            return (this, null);
         }
 
         var (nextDemo, demoCmd) = _activeDemo.Update(msg);
         if (ReferenceEquals(demoCmd, (Cmd)Tea.Quit) || IsQuitCmd(demoCmd))
         {
             _activeDemo = null;
-            return (this, Tea.ClearScreen);
+            return (this, null);
         }
 
         _activeDemo = nextDemo;

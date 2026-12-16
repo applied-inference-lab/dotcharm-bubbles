@@ -24,8 +24,8 @@
 
   <ItemGroup>
     <PackageReference Include="DotCharm.Harmonica" Version="1.0.0" />
-    <PackageReference Include="DotCharm.Lipgloss" Version="1.0.1" />
-    <PackageReference Include="DotCharm.BubbleTea" Version="1.0.0" />
+    <PackageReference Include="DotCharm.Lipgloss" Version="1.0.2" />
+    <PackageReference Include="DotCharm.BubbleTea" Version="1.0.9" />
   </ItemGroup>
 
   <ItemGroup>

@@ -88,7 +88,11 @@ public sealed class FilePickerModel
 
     public static FilePickerModel New() => new();
 
-    public Cmd? Init() => ReadDir(CurrentDirectory, ShowHidden);
+    public Cmd? Init()
+    {
+        LoadDirectorySync(CurrentDirectory, ShowHidden);
+        return ReadDir(CurrentDirectory, ShowHidden);
+    }
 
     public (bool Selected, string Path) DidSelectFile(IMsg msg)
     {

@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/BubblesGallery/BubblesGallery.csproj" />
+    <Project Path="samples/ProgressSample/ProgressSample.csproj" />
+    <Project Path="samples/SpinnerSample/SpinnerSample.csproj" />
+    <Project Path="samples/TableSample/TableSample.csproj" />
+    <Project Path="samples/TextInputSample/TextInputSample.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/DotCharm.Bubbles/DotCharm.Bubbles.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DotCharm.Bubbles.Tests/DotCharm.Bubbles.Tests.csproj" />
+  </Folder>
+</Solution>

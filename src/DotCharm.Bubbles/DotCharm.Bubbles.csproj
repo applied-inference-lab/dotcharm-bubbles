@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>DotCharm.Bubbles</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Applied Inference Lab</Authors>
+    <Company>Applied Inference Lab</Company>
+    <Description>A .NET 11 feature-for-feature port of Charmbracelet's Bubbles v2: reusable TUI components (Spinner, TextInput, TextArea, Table, List, Viewport, Progress, FilePicker, Tree, Help, Key, Paginator, Timer, Stopwatch, Cursor) built on DotCharm.BubbleTea, DotCharm.Lipgloss, and DotCharm.Harmonica.</Description>
+    <PackageTags>charm;bubbles;bubbletea;lipgloss;harmonica;tui;terminal;ansi;cli;dotnet</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/applied-inference-lab/dotcharm-bubbles</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/applied-inference-lab/dotcharm-bubbles</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>CS1591</NoWarn>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DotCharm.Harmonica" Version="1.0.0" />
+    <PackageReference Include="DotCharm.Lipgloss" Version="1.0.1" />
+    <PackageReference Include="DotCharm.BubbleTea" Version="1.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Condition="Exists('..\..\README.md')" />
+  </ItemGroup>
+
+</Project>
